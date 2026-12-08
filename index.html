@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seal Budget</title>
-<meta name="claude:search" content="Marketing website and portfolio case study for Seal Budget, a personal envelope-budgeting web app that links a checking account and shows what is safe to spend. It links to a live demo and shows a phone mock-up of the app, the four envelope types, feature explainers with small app-style illustrations, an architecture diagram, the tech stack and engineering decisions. Similar to a product landing page for a budgeting app.">
+<meta name="claude:search" content="Marketing website and portfolio case study for Seal Budget, a personal envelope-budgeting web app that links a checking account and shows what is safe to spend. It links to a live demo and shows a phone mock-up of the app, with gentle parallax as you scroll, the four envelope types, feature explainers with small app-style illustrations, an architecture diagram, the tech stack and engineering decisions. Similar to a product landing page for a budgeting app.">
 <meta name="description" content="Seal Budget tells you what's safe to spend: your real checking balance minus every dollar sealed away for bills, debts and goals.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +55,7 @@ p{margin:0}
 .note{font-size:14px;color:var(--mute);max-width:34em}
 .stage{position:relative;background:var(--lime);border-radius:32px;padding:44px 20px;display:flex;justify-content:center;align-items:center;overflow:hidden}
 .notes{position:relative;z-index:2;display:flex;flex-direction:column;gap:190px;margin-left:-14px}
-.stage::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1.5px solid rgba(0,0,0,.12);box-shadow:0 0 0 60px rgba(0,0,0,.035),0 0 0 120px rgba(0,0,0,.03)}
+.stage::before{translate:0 var(--ring,0px);content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1.5px solid rgba(0,0,0,.12);box-shadow:0 0 0 60px rgba(0,0,0,.035),0 0 0 120px rgba(0,0,0,.03)}
 .push{width:250px;background:rgba(250,250,250,.94);color:#111;border-radius:18px;padding:11px 13px;font-size:13px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:2}
 .push b{display:block;font-size:13.5px}
 .push .ph{display:flex;align-items:center;gap:7px;font-size:12px;color:#6b6b70;margin-bottom:4px}
@@ -93,6 +93,8 @@ p{margin:0}
 .bar .s{background:repeating-linear-gradient(135deg,#2c2c2e 0 7px,#232325 7px 14px);color:#c7c7cc}
 .bar .safe{background:var(--lime);color:#000;transform-origin:left;animation:grow 1.1s .2s cubic-bezier(.2,.8,.2,1) both}
 @keyframes grow{from{transform:scaleX(0)}}
+[data-px]{translate:0 var(--py,0px)}
+@media(prefers-reduced-motion:no-preference){[data-px]{will-change:translate}}
 @media(prefers-reduced-motion:reduce){.bar .safe{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
 .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 24px;margin-top:18px;font-size:14px;color:#a1a1a6}
 .legend b{display:block;color:#f5f5f7;font-weight:600}
@@ -219,8 +221,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <p class="note">Seal Budget is a personal project: a single-user web app, installable on a phone, built end to end by one developer. It isn't open for sign-ups, but the demo runs the real app on sample data, with no bank and nothing saved beyond your browser.</p>
     </div>
 
-    <div class="stage" aria-label="Seal Budget home screen on a phone">
-      <div class="phone">
+    <div class="stage" data-px="0" aria-label="Seal Budget home screen on a phone">
+      <div class="phone" data-px="-0.06">
         <div class="scr">
           <div class="sb"><span>9:41</span><span class="isl"></span><span>5G ▮</span></div>
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
@@ -250,8 +252,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         </div>
       </div>
       <div class="notes">
-        <div class="push p1"><div class="ph"><i><svg width="13" height="13"><use href="#seal"/></svg></i>Seal · now</div><b>Car insurance locks tomorrow</b>Autopay pulls $142 on Friday. It has $96 sealed, so it's $46 short.</div>
-        <div class="push p2"><div class="ph"><i><svg width="13" height="13"><use href="#seal"/></svg></i>Seal · 2h ago</div><b>Internet is paid</b>COMCAST $80.00 cleared and matched to December's bill.</div>
+        <div class="push p1" data-px="-0.16"><div class="ph"><i><svg width="13" height="13"><use href="#seal"/></svg></i>Seal · now</div><b>Car insurance locks tomorrow</b>Autopay pulls $142 on Friday. It has $96 sealed, so it's $46 short.</div>
+        <div class="push p2" data-px="-0.26"><div class="ph"><i><svg width="13" height="13"><use href="#seal"/></svg></i>Seal · 2h ago</div><b>Internet is paid</b>COMCAST $80.00 cleared and matched to December's bill.</div>
       </div>
     </div>
   </div>
@@ -333,7 +335,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <p class="lede">There's no checkbox to forget. When a payment clears, Seal matches it to the bill and settles the envelope, so the budget can't disagree with your bank.</p>
         <p class="how">A payment counts toward the bill period with the nearest due date. That handles paying on the due date and paying late, two cases where a simple date window files the money under the wrong month. Paid two months at once? Pin it to the right period by hand.</p>
       </div>
-      <div class="vis">
+      <div class="vis" data-px="-0.05">
         <div class="app">
           <div class="sec" style="margin:0 0 8px">From the bank · Dec 3</div>
           <div class="tx"><span class="ico" style="background:#3a3a3c;color:#fff">≡</span><div class="rt">COMCAST CABLE COMM<div class="rs" style="color:#8e8e93">Debit card · posted</div></div><b class="num">$80.00</b></div>
@@ -352,7 +354,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <p class="lede">Banks pull autopay days before the due date. Seal shows a countdown to that lock, and when a bill locks short it moves what it can from Safe to Spend so the payment doesn't bounce.</p>
         <p class="how">Five business days before Monday the 21st is Monday the 14th, not Wednesday the 16th. The weekend eats two days, and being two days off is exactly how you overdraft.</p>
       </div>
-      <div class="vis">
+      <div class="vis" data-px="-0.05">
         <div class="app">
           <div class="kv" style="margin-bottom:12px"><b>Rent · $1,450 · autopay</b><span>5 business days ahead</span></div>
           <div class="days" id="days"></div>
@@ -366,7 +368,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <p class="lede">Carrying a balance on a 0% intro card? When the promo ends, whatever's left starts charging the real rate. Seal checks your plan and your actual pace against that date and warns you while there's still time.</p>
         <p class="how">It catches two problems: a payoff date set after the promo ends, and a good plan you've fallen behind on. For the second, it projects how much will still be owed when the rate jumps.</p>
       </div>
-      <div class="vis">
+      <div class="vis" data-px="-0.05">
         <div class="app">
           <div class="kv"><b>Credit card · 0% until Mar 1</b><span class="tag" style="background:var(--red);color:#fff">At risk</span></div>
           <p style="font-size:13px;color:#ff8fa3;margin-top:8px">Your payoff date is 92 days after 0% ends. About $1,590 would start accruing at 27.99%.</p>
@@ -381,7 +383,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <p class="lede">Split the internet with a roommate? Set their share once. Seal works out what they owe each month, shows what you've covered for them, and clears it when their payment lands.</p>
         <p class="how">One deposit can be split across several bills. Their share goes back into each bill's envelope instead of counting as income, and anything still owed after a week gets one reminder a week.</p>
       </div>
-      <div class="vis">
+      <div class="vis" data-px="-0.05">
         <div class="app">
           <div class="kv"><b>Internet · December · $80</b><span>Sydney pays 50%</span></div>
           <div class="lanes"><i style="background:var(--lime)"></i><i style="background:repeating-linear-gradient(135deg,var(--blu) 0 6px,#1c3a48 6px 12px)"></i></div>
@@ -499,7 +501,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <section class="band close">
   <div class="wrap">
-    <span style="display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#000"><svg width="60" height="60" aria-hidden="true"><use href="#seal"/></svg></span>
+    <span data-px="-0.18" style="display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#000"><svg width="60" height="60" aria-hidden="true"><use href="#seal"/></svg></span>
     <h2>Try it, then read the engine.</h2>
     <p>The demo is the real app running on sample data. The source is on GitHub, including the commented money logic in engine.js.</p>
     <div class="ctas" style="margin:0">
@@ -536,6 +538,36 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   const cols = [["Dec",3180],["Jan",2650],["Feb",2120],["Mar",1590],["Apr",1060],["May",530],["Jun",0]];
   const max = 3180;
   document.getElementById("cols").insertAdjacentHTML("beforeend", cols.map(([m,v],i) => `<div class="${i>=3?"hot":""}"><span class="num" style="color:${i>=3?"#ff8fa3":"#8e8e93"}">${v?"$"+(v/1000).toFixed(1)+"k":"$0"}</span><i style="height:${Math.max(2,v/max*120)}px"></i>${m}</div>`).join(""));
+
+  // Parallax: each [data-px] element drifts by (its distance from the middle of
+  // the screen) x its factor. Only translate changes, so it stays cheap on
+  // phones. Off for anyone who asks for reduced motion.
+  const layers = [...document.querySelectorAll("[data-px]")];
+  const stage = document.querySelector(".stage");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let queued = false;
+  const paint = () => {
+    queued = false;
+    const vh = innerHeight, small = innerWidth < 600 ? 0.5 : 1;
+    for (const el of layers) {
+      const f = parseFloat(el.dataset.px) * small;
+      el.style.removeProperty("--py");
+      // Stacked under the phone on small screens, the notifications stay put.
+      if (still.matches || !f || (small < 1 && el.classList.contains("push"))) continue;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) continue;
+      el.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * f).toFixed(1) + "px");
+    }
+    if (stage && !still.matches) {
+      const r = stage.getBoundingClientRect();
+      stage.style.setProperty("--ring", ((r.top + r.height / 2 - vh / 2) * 0.22 * small).toFixed(1) + "px");
+    }
+  };
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  still.addEventListener?.("change", paint);
+  paint();
 }
 </script>
 </body>
