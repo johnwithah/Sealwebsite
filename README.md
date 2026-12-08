@@ -1,6 +1,6 @@
-# Seal
+# Seal Budget
 
-Marketing and portfolio site for **Seal** (formerly Budgetgum), a single-user envelope-budgeting PWA that shows what's safe to spend: your real checking balance minus every dollar sealed away for bills, debts and goals.
+Marketing and portfolio site for **Seal Budget** (formerly Budgetgum), a single-user envelope-budgeting PWA that shows what's safe to spend: your real checking balance minus every dollar sealed away for bills, debts and goals.
 
 The app's source lives in [johnwithah/budgetgum](https://github.com/johnwithah/budgetgum).
 
