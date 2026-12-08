@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seal envelope budgeting</title>
+<meta name="claude:search" content="Marketing website and portfolio case study for Seal, a personal envelope-budgeting web app that links a checking account and shows what is safe to spend. It shows a phone mock-up of the app, the four envelope types, feature explainers with small app-style illustrations, an architecture diagram, the tech stack and engineering decisions. Similar to a product landing page for a budgeting app.">
+<meta name="description" content="Seal tells you what's safe to spend: your real checking balance minus every dollar sealed away for bills, debts and goals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  product launch page that doubles as a portfolio case study; confident, plain, specific
+   IDEA   a sealed envelope: money set aside is sealed, the rest is safe to spend
+   PICTURE the real app's home screen on a phone, on a lime field, with its push notifications
+   COLOUR white (black at night), near-black ink, the app's own lime #c5f135, iOS status colours for state
+   TYPE   Inter Tight 800 display + Inter text (close to the app's SF system font)
+   LAYOUT hero copy beside the lime phone panel; on a phone, copy then phone. Then full-bleed equation band, types, features, stack, decisions, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#0b0c0a,#f5f5f7);--mute:light-dark(#585b55,#a1a1a6);--line:light-dark(#e4e6df,#2c2c2e);--panel:light-dark(#f3f4ef,#141415);--lime:#c5f135;--limeink:light-dark(#3f5c00,#c5f135);--red:#ff375f;--yel:#ffd60a;--grn:#30d158;--blu:#64d2ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,-apple-system,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,68px);font-weight:800}
+h2{font-size:clamp(32px,4vw,48px);font-weight:800}
+h3{font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:36em}
+.mute{color:var(--mute)}
+.nw{white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 22px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;text-decoration:none}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:500}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.links a:focus-visible{outline:3px solid var(--limeink);outline-offset:3px}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.out{border-color:var(--line);background:var(--bg)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:760px){.links{display:none}.nav .btn{margin-left:auto}}
+/* hero */
+.hero .wrap{display:grid;gap:clamp(32px,5vw,64px);align-items:center}
+@media(min-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.hero h1{margin-bottom:22px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 20px}
+.note{font-size:14px;color:var(--mute);max-width:34em}
+.stage{position:relative;background:var(--lime);border-radius:32px;padding:44px 20px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.notes{position:relative;z-index:2;display:flex;flex-direction:column;gap:190px;margin-left:-14px}
+.stage::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1.5px solid rgba(0,0,0,.12);box-shadow:0 0 0 60px rgba(0,0,0,.035),0 0 0 120px rgba(0,0,0,.03)}
+.push{width:250px;background:rgba(250,250,250,.94);color:#111;border-radius:18px;padding:11px 13px;font-size:13px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:2}
+.push b{display:block;font-size:13.5px}
+.push .ph{display:flex;align-items:center;gap:7px;font-size:12px;color:#6b6b70;margin-bottom:4px}
+.push .ph i{width:18px;height:18px;border-radius:5px;background:#000;display:grid;place-items:center}
+.p1{transform:rotate(-2.5deg)}
+.p2{transform:rotate(2deg) translateX(14px)}
+@media(max-width:1180px) and (min-width:960px){.push{width:190px}.notes{margin-left:-30px}}
+@media(max-width:600px){.stage{flex-direction:column;padding:28px 12px 20px}.notes{margin:16px 0 0;gap:12px;width:100%;align-items:center}.push{transform:none;width:100%;max-width:330px}.stage::before{display:none}}
+/* phone */
+.phone{position:relative;z-index:1;width:300px;max-width:100%;background:#000;color:#fff;border-radius:46px;padding:12px;box-shadow:0 0 0 2px #2c2c2e,0 30px 60px rgba(0,0,0,.35);font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif}
+.scr{background:#000;border-radius:36px;padding:14px 16px 18px;overflow:hidden}
+.sb{display:flex;justify-content:space-between;font-size:13px;font-weight:600;padding:0 8px 10px}
+.isl{width:86px;height:24px;background:#111;border-radius:14px;margin:-2px auto 0}
+.eb{font-size:11px;font-weight:600;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+.big{font-size:31px;font-weight:700;letter-spacing:-1.4px;line-height:1;color:var(--lime)}
+.tabs{display:flex;justify-content:space-between;border-bottom:.5px solid #2c2c2e;margin:16px -4px 14px;padding-bottom:9px;font-size:10px;color:#636366}
+.tabs span.on{color:#fff;font-weight:600}
+.ac{background:#1c1c1e;border-radius:14px;padding:12px}
+.sec{font-size:12px;font-weight:600;color:#8e8e93;margin:0 2px 7px}
+.row{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:.5px solid rgba(255,255,255,.08)}
+.row:last-child{border:0}
+.ico{width:24px;height:24px;border-radius:7px;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;color:#000}
+.rt{flex:1;font-size:13px;font-weight:500}
+.rs{font-size:11px;margin-top:1px}
+.cd{text-align:right;font-size:12px;font-weight:700}
+.cd small{display:block;font-size:8.5px;color:#48484a;letter-spacing:.04em;font-weight:600}
+/* equation band */
+.eq{background:#0b0c0a;color:#f5f5f7}
+.eqline{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 22px;margin:28px 0 30px}
+.eqline .t{font-size:15px;color:#a1a1a6}
+.eqline .v{display:block;font:800 clamp(30px,4.6vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.eqline .op{font:600 clamp(26px,3.5vw,44px)/1 "Inter Tight",sans-serif;color:#636366}
+.bar{display:flex;gap:3px;height:58px}
+.bar div{border-radius:8px;display:flex;align-items:flex-end;padding:7px 9px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.bar .s{background:repeating-linear-gradient(135deg,#2c2c2e 0 7px,#232325 7px 14px);color:#c7c7cc}
+.bar .safe{background:var(--lime);color:#000;transform-origin:left;animation:grow 1.1s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.bar .safe{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 24px;margin-top:18px;font-size:14px;color:#a1a1a6}
+.legend b{display:block;color:#f5f5f7;font-weight:600}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:48px;border-top:1px solid #2c2c2e;padding-top:30px}
+.zones h3{margin-bottom:6px;color:#fff}
+.zones p{color:#a1a1a6}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:1px}
+/* types */
+.head{display:grid;gap:14px;margin-bottom:40px;max-width:46em}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.type{border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.type .ex{margin-top:auto}
+.app{background:#000;color:#fff;border-radius:16px;padding:14px;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;font-size:14px;box-shadow:0 0 0 1px #2c2c2e}
+.track{height:7px;background:#2c2c2e;border-radius:4px;overflow:hidden;margin:9px 0 7px}
+.track i{display:block;height:100%;border-radius:4px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#8e8e93}
+.kv b{color:#fff;font-weight:600}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}
+/* features */
+.feat{display:grid;gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line)}
+@media(min-width:900px){.feat{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.feat.flip>:first-child{order:2}}
+.feat .txt{display:grid;gap:14px}
+.feat .txt p{max-width:34em}
+.feat .vis{background:var(--panel);border-radius:26px;padding:clamp(18px,3vw,34px)}
+.how{font-size:14px;color:var(--mute);border-left:2px solid var(--line);padding-left:14px}
+.tx{display:flex;align-items:center;gap:10px}
+.arrow{color:#636366;text-align:center;font-size:20px;padding:6px 0}
+.days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.day{border-radius:10px;background:#1c1c1e;padding:9px 4px;text-align:center;font-size:12px;color:#8e8e93}
+.day b{display:block;font-size:19px;color:#fff;font-weight:700;letter-spacing:-.5px}
+.day.we{background:repeating-linear-gradient(135deg,#1c1c1e 0 6px,#121213 6px 12px)}
+.day.lk{background:var(--yel);color:#000}.day.lk b{color:#000}
+.day.due{background:var(--lime);color:#000}.day.due b{color:#000}
+.day em{display:block;font-style:normal;font-size:11px;margin-top:3px;font-weight:600}
+@media(max-width:600px){.days{gap:3px}.day{padding:8px 1px}.day em{font-size:10px}.feat .vis{padding:12px}}
+.cols{display:flex;align-items:flex-end;gap:8px;height:190px;position:relative;margin-top:30px}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font-size:12px;color:#8e8e93}
+.cols i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:#3a3a3c}
+.cols .hot i{background:var(--red)}
+.cliff{position:absolute;top:-24px;bottom:22px;left:calc(3/7*100% - 1px);border-left:2px dashed var(--red)}
+.cliff span{position:absolute;top:0;left:6px;font-size:12px;font-weight:700;color:var(--red);white-space:nowrap}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:34px;margin:12px 0 8px}
+.lanes i{border-radius:7px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.chip{border-radius:9px;padding:6px 11px;font-size:13px;background:#2c2c2e;color:#fff}
+.chip.on{background:var(--lime);color:#000;font-weight:600}
+.tog{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.sw{width:42px;height:25px;border-radius:13px;background:var(--grn);position:relative}
+.sw::after{content:"";position:absolute;right:2px;top:2px;width:21px;height:21px;border-radius:50%;background:#fff}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;padding-top:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.trio>div{background:var(--panel);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.trio .app{margin-top:auto}
+/* stack */
+.arch{display:grid;gap:12px;align-items:stretch;margin-top:8px}
+@media(min-width:900px){.arch{grid-template-columns:minmax(0,1fr) 28px minmax(0,1.2fr) 28px minmax(0,1fr)}}
+.col{border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.col h3{font-size:17px}
+.node{background:var(--panel);border-radius:12px;padding:10px 12px;font-size:14px}
+.node b{display:block;font-weight:600}
+.node span{color:var(--mute);font-size:13.5px}
+.routes{display:flex;flex-wrap:wrap;gap:6px}
+.routes code{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);border-radius:7px;padding:7px 8px}
+.link{display:grid;place-items:center;color:var(--mute);font-size:22px}
+@media(max-width:899px){.link{transform:rotate(90deg);height:20px}}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 32px;margin-top:44px}
+.stack div{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:3px}
+.stack b{font-weight:600}
+.stack span{color:var(--mute);font-size:15px}
+/* decisions */
+.dec{background:var(--panel)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:20px;margin:36px 0 48px}
+.stats b{display:block;font:800 clamp(34px,4vw,48px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.stats span{font-size:14px;color:var(--mute)}
+.ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px 40px}
+.ds div{display:grid;gap:8px;align-content:start}
+.ds p{color:var(--mute)}
+.ds code{font:500 14px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+.limits{margin-top:56px;display:grid;gap:14px;border-top:1px solid var(--line);padding-top:32px}
+.limits ul{margin:0;padding-left:20px;color:var(--mute);display:grid;gap:6px;max-width:52em}
+/* close */
+.close{background:var(--lime);color:#000}
+.close .wrap{display:grid;gap:26px;justify-items:start}
+.close .btn.pri{background:#000;color:#fff}
+.close .btn.out{background:transparent;border-color:rgba(0,0,0,.25);color:#000}
+.close p{max-width:38em;font-size:18px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="seal" viewBox="0 0 40 40">
+      <path fill="#c5f135" d="M20 1.5l3.6 2.6 4.4-.6 2 4 4 2-.6 4.4 2.6 3.6-2.6 3.6.6 4.4-4 2-2 4-4.4-.6L20 38.5l-3.6-2.6-4.4.6-2-4-4-2 .6-4.4L0 22.5 4.6 18.5 4 14.1l4-2 2-4 4.4.6z"/>
+      <circle cx="20" cy="20" r="11.5" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1.4"/>
+      <path d="M12.5 16.5 20 22l7.5-5.5" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg width="30" height="30" aria-hidden="true"><use href="#seal"/></svg>Seal</a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#stack">Under the hood</a>
+      <a href="#decisions">Case study</a>
+    </div>
+    <a class="btn pri sm" href="https://github.com/johnwithah/budgetgum">View the code</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Know what's safe to spend before you spend it.</h1>
+      <p class="lede">Seal reads your real checking balance, takes out every dollar you've sealed away for rent, bills, debt and goals, and shows you what's left. Bills mark themselves paid when the bank says they're paid.</p>
+      <div class="ctas">
+        <a class="btn pri" href="#how">See how it works</a>
+        <a class="btn out" href="#decisions">Read the case study</a>
+      </div>
+      <p class="note">Seal is a personal project: a single-user web app, installable on a phone, built end to end by one developer. It isn't open for sign-ups.</p>
+    </div>
+
+    <div class="stage" aria-label="Seal home screen on a phone">
+      <div class="phone">
+        <div class="scr">
+          <div class="sb"><span>9:41</span><span class="isl"></span><span>5G ▮</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:7px"><svg width="15" height="15" aria-hidden="true"><use href="#seal"/></svg><span class="eb">Seal</span><span style="width:6px;height:6px;border-radius:50%;background:var(--grn)"></span></div>
+              <div class="big num">$1,284.17</div>
+              <div style="font-size:13px;color:#636366;margin-top:4px">safe to spend</div>
+            </div>
+            <div style="text-align:right;padding-top:2px">
+              <div class="eb" style="margin-bottom:4px">In checking</div>
+              <div style="font-size:16px;font-weight:700;letter-spacing:-.5px" class="num">$4,212.40</div>
+              <div style="font-size:10px;color:#636366;white-space:nowrap" class="num">− $2,928.23 set aside</div>
+              <div style="font-size:11px;color:#0a84ff;margin-top:3px">Sync</div>
+            </div>
+          </div>
+          <div class="tabs"><span class="on">Home</span><span>Envelopes</span><span>Bills</span><span>Activity</span><span>Insights</span></div>
+          <div class="sec">Locking soon</div>
+          <div class="ac" style="margin-bottom:12px">
+            <div class="row"><span class="ico" style="background:var(--blu)">R</span><div class="rt">Rent<div class="rs" style="color:var(--grn)">$1,450 of $1,450 · ready</div></div><div class="cd" style="color:#8e8e93">4d<small>TO LOCK</small></div></div>
+            <div class="row"><span class="ico" style="background:#ff9f0a">C</span><div class="rt">Car insurance<div class="rs" style="color:var(--yel)">$96 of $142 · $46 short</div></div><div class="cd" style="color:var(--red)">1d<small>TO LOCK</small></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;padding-top:9px"><span style="color:#8e8e93">Safe to spend after locks</span><b style="color:var(--lime)" class="num">$1,238.17</b></div>
+          </div>
+          <div class="sec">Owed to you</div>
+          <div class="ac">
+            <div class="row"><span class="ico" style="background:var(--blu)">S</span><div class="rt">Sydney · Internet<div class="rs" style="color:#8e8e93">half of December</div></div><div class="cd">$40<small style="color:#8e8e93">9D OPEN</small></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="push p1"><div class="ph"><i><svg width="13" height="13"><use href="#seal"/></svg></i>Seal · now</div><b>Car insurance locks tomorrow</b>Autopay pulls $142 on Friday. It has $96 sealed, so it's $46 short.</div>
+        <div class="push p2"><div class="ph"><i><svg width="13" height="13"><use href="#seal"/></svg></i>Seal · 2h ago</div><b>Internet is paid</b>COMCAST $80.00 cleared and matched to December's bill.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band eq" id="how">
+  <div class="wrap">
+    <h2>One number, worked out from your bank.</h2>
+    <div class="eqline num" aria-label="Checking balance minus sealed money equals safe to spend">
+      <div><span class="t">In checking</span><span class="v">$4,212.40</span></div>
+      <span class="op">−</span>
+      <div><span class="t">Sealed in envelopes</span><span class="v">$2,928.23</span></div>
+      <span class="op">=</span>
+      <div><span class="t">Safe to spend</span><span class="v" style="color:var(--lime)">$1,284.17</span></div>
+    </div>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="legend num" id="legend"></div>
+    <div class="zones">
+      <div><h3><span class="dot" style="background:var(--lime)"></span>Safe</h3><p>Money in checking that no envelope has claimed. This is the number on the home screen, and it moves every time the bank balance does.</p></div>
+      <div><h3><span class="dot" style="background:#636366"></span>Sealed</h3><p>Still in checking, but spoken for. You can unseal it and send it back to Safe whenever you change your mind.</p></div>
+      <div><h3><span class="dot" style="background:var(--yel)"></span>Locked</h3><p>An autopay is about to pull it. From that point the money is leaving whatever the budget says, so Seal stops treating it as movable.</p></div>
+    </div>
+    <p style="margin-top:28px;font-size:13px;color:#8e8e93">Sample figures throughout this page.</p>
+  </div>
+</section>
+
+<section class="band" id="types">
+  <div class="wrap">
+    <div class="head">
+      <h2>Four kinds of envelope, because money has four jobs.</h2>
+      <p class="lede">Each type knows how its money should behave: whether it resets, when it's due, and what it's counting toward.</p>
+    </div>
+    <div class="types">
+      <article class="type">
+        <h3>Spending</h3>
+        <p class="mute">A monthly budget for groceries, gas and eating out. It starts fresh on the 1st, and whatever you sealed carries over.</p>
+        <div class="app ex">
+          <div class="kv"><b>Groceries</b><span class="num">$214 of $400</span></div>
+          <div class="track"><i style="width:53.5%;background:var(--lime)"></i></div>
+          <div class="kv"><span>$186 left this month</span><span>8 days in</span></div>
+        </div>
+      </article>
+      <article class="type">
+        <h3>Recurring</h3>
+        <p class="mute">A fixed bill on a schedule: weekly, monthly or yearly. Seal can learn the amount from what you've actually paid.</p>
+        <div class="app ex">
+          <div class="kv"><b>Internet</b><span class="tag" style="background:var(--grn);color:#000">Paid</span></div>
+          <div class="kv" style="margin-top:9px"><span>Due Dec 15 · $80</span><span>autopay</span></div>
+          <div class="kv" style="margin-top:4px"><span>Matched to COMCAST, Dec 3</span></div>
+        </div>
+      </article>
+      <article class="type">
+        <h3>Debt</h3>
+        <p class="mute">A balance to pay down to zero by a date. Seal works out the payment and tells you if you're ahead or behind.</p>
+        <div class="app ex">
+          <div class="kv"><b>Credit card</b><span class="num">$3,180 left</span></div>
+          <div class="track"><i style="width:36.4%;background:linear-gradient(90deg,var(--grn),var(--lime))"></i></div>
+          <div class="kv"><span>Suggested</span><b style="color:var(--lime)" class="num">$530/mo</b></div>
+        </div>
+      </article>
+      <article class="type">
+        <h3>Goal</h3>
+        <p class="mute">A balance to build up by a date, like a trip or an emergency fund. Same math as debt, pointed the other way.</p>
+        <div class="app ex">
+          <div class="kv"><b>Japan trip</b><span class="num">$1,350 of $4,000</span></div>
+          <div class="track"><i style="width:33.75%;background:linear-gradient(90deg,#bf5af2,var(--lime))"></i></div>
+          <div class="kv"><span>By October 2027</span><b style="color:var(--lime)" class="num">$245/mo</b></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features" style="padding-top:0">
+  <div class="wrap">
+    <div class="feat">
+      <div class="txt">
+        <h2>Bills mark themselves paid.</h2>
+        <p class="lede">There's no checkbox to forget. When a payment clears, Seal matches it to the bill and settles the envelope, so the budget can't disagree with your bank.</p>
+        <p class="how">A payment counts toward the bill period with the nearest due date. That handles paying on the due date and paying late, two cases where a simple date window files the money under the wrong month. Paid two months at once? Pin it to the right period by hand.</p>
+      </div>
+      <div class="vis">
+        <div class="app">
+          <div class="sec" style="margin:0 0 8px">From the bank · Dec 3</div>
+          <div class="tx"><span class="ico" style="background:#3a3a3c;color:#fff">≡</span><div class="rt">COMCAST CABLE COMM<div class="rs" style="color:#8e8e93">Debit card · posted</div></div><b class="num">$80.00</b></div>
+        </div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="app">
+          <div class="tx"><span class="ico" style="background:var(--blu)">I</span><div class="rt">Internet<div class="rs" style="color:var(--grn)">Paid for Dec 15 · envelope settled</div></div><span class="tag" style="background:var(--grn);color:#000">Paid</span></div>
+          <div class="kv" style="margin-top:12px;border-top:.5px solid #2c2c2e;padding-top:10px"><span>Amount learned from last 6 payments</span><b class="num">$80.00</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat flip">
+      <div class="txt">
+        <h2>Autopay money locks early. Seal counts business days.</h2>
+        <p class="lede">Banks pull autopay days before the due date. Seal shows a countdown to that lock, and when a bill locks short it moves what it can from Safe to Spend so the payment doesn't bounce.</p>
+        <p class="how">Five business days before Monday the 21st is Monday the 14th, not Wednesday the 16th. The weekend eats two days, and being two days off is exactly how you overdraft.</p>
+      </div>
+      <div class="vis">
+        <div class="app">
+          <div class="kv" style="margin-bottom:12px"><b>Rent · $1,450 · autopay</b><span>5 business days ahead</span></div>
+          <div class="days" id="days"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat">
+      <div class="txt">
+        <h2>A warning before the 0% promo runs out.</h2>
+        <p class="lede">Carrying a balance on a 0% intro card? When the promo ends, whatever's left starts charging the real rate. Seal checks your plan and your actual pace against that date and warns you while there's still time.</p>
+        <p class="how">It catches two problems: a payoff date set after the promo ends, and a good plan you've fallen behind on. For the second, it projects how much will still be owed when the rate jumps.</p>
+      </div>
+      <div class="vis">
+        <div class="app">
+          <div class="kv"><b>Credit card · 0% until Mar 1</b><span class="tag" style="background:var(--red);color:#fff">At risk</span></div>
+          <p style="font-size:13px;color:#ff8fa3;margin-top:8px">Your payoff date is 92 days after 0% ends. About $1,590 would start accruing at 27.99%.</p>
+          <div class="cols" id="cols"><span class="cliff"><span>0% ends</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat flip">
+      <div class="txt">
+        <h2>Shared bills keep track of who owes what.</h2>
+        <p class="lede">Split the internet with a roommate? Set their share once. Seal works out what they owe each month, shows what you've covered for them, and clears it when their payment lands.</p>
+        <p class="how">One deposit can be split across several bills. Their share goes back into each bill's envelope instead of counting as income, and anything still owed after a week gets one reminder a week.</p>
+      </div>
+      <div class="vis">
+        <div class="app">
+          <div class="kv"><b>Internet · December · $80</b><span>Sydney pays 50%</span></div>
+          <div class="lanes"><i style="background:var(--lime)"></i><i style="background:repeating-linear-gradient(135deg,var(--blu) 0 6px,#1c3a48 6px 12px)"></i></div>
+          <div class="kv"><span>You · $40 paid</span><span>Sydney · $40 you covered</span></div>
+          <div class="row" style="margin-top:12px;border-top:.5px solid #2c2c2e;padding-top:12px">
+            <span class="ico" style="background:#3a3a3c;color:#fff">↓</span>
+            <div class="rt">VENMO from Sydney<div class="rs" style="color:#8e8e93">Looks like a share of Internet and Electric</div></div>
+            <span class="tag" style="background:var(--lime);color:#000">Confirm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trio">
+      <div>
+        <h3>It learns your merchants</h3>
+        <p class="mute">Sort a new purchase once and tick "remember". Next time that merchant shows up, it goes straight to the right envelope.</p>
+        <div class="app">
+          <div class="kv"><b>SQ *BLUE BOTTLE</b><b class="num">$6.50</b></div>
+          <div class="chips"><span class="chip on">Dining</span><span class="chip">Groceries</span><span class="chip">Fun money</span></div>
+          <div class="tog"><span>Remember this merchant</span><span class="sw" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <div>
+        <h3>Notifications that know your bills</h3>
+        <p class="mute">A check runs every two hours: bills locking short, bills due, promos ending, money still owed. Nothing between 9 pm and 8 am.</p>
+        <div class="app">
+          <div class="tx"><svg width="22" height="22" aria-hidden="true"><use href="#seal"/></svg><div class="rt">Promo ends in 30 days<div class="rs" style="color:#8e8e93">Credit card still has $2,120 on it.</div></div></div>
+        </div>
+      </div>
+      <div>
+        <h3>Face ID in, bank token out of reach</h3>
+        <p class="mute">Unlock with a passkey. The bank access token lives only on the server and never reaches the browser, and the server itself locks an idle session.</p>
+        <div class="app">
+          <div class="kv"><b>Auto-lock</b><span>after 2 min idle</span></div>
+          <div class="kv" style="margin-top:6px"><b>Plaid token</b><span>server only</span></div>
+          <div class="kv" style="margin-top:6px"><b>Sign-in</b><span>Face ID passkey</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="stack" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <h2>Under the hood: a phone app with no app store.</h2>
+      <p class="lede">A React PWA installs to the home screen. Serverless functions do everything that needs a secret, and one Redis store holds the budget.</p>
+    </div>
+    <div class="arch">
+      <div class="col">
+        <h3>On the phone</h3>
+        <div class="node"><b>React 18 PWA</b><span>Every screen, plus the money engine as pure functions</span></div>
+        <div class="node"><b>Service worker</b><span>Caches the app shell, shows pushes, opens the right envelope on tap</span></div>
+        <div class="node"><b>Local cache</b><span>Draws instantly, then the server's copy wins</span></div>
+      </div>
+      <div class="link" aria-hidden="true">⇄</div>
+      <div class="col">
+        <h3>Vercel serverless functions</h3>
+        <div class="routes"><code>/api/state</code><code>/api/get_transactions</code><code>/api/notify</code><code>/api/passkey</code><code>/api/push</code><code>/api/login</code><code>/api/session</code><code>/api/create_link_token</code><code>/api/exchange_public_token</code><code>/api/disconnect_bank</code><code>/api/logout</code></div>
+        <div class="node"><b>Hand-rolled auth</b><span>bcrypt password, HMAC-signed session cookie, idle window checked on every call</span></div>
+        <div class="node"><b>GitHub Actions, every 2 hours</b><span>Calls /api/notify, which runs the same engine as the app</span></div>
+      </div>
+      <div class="link" aria-hidden="true">⇄</div>
+      <div class="col">
+        <h3>Services</h3>
+        <div class="node"><b>Upstash Redis</b><span>Budget state, push subscriptions, sent-notification log</span></div>
+        <div class="node"><b>Plaid</b><span>Transactions and balances, with refresh requests</span></div>
+        <div class="node"><b>Web Push</b><span>VAPID-signed notifications to each device</span></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div><b>React 18 · Create React App</b><span>UI, installable PWA, no router or state library</span></div>
+      <div><b>Vercel · Node 22</b><span>11 serverless routes, auto-deployed from main</span></div>
+      <div><b>Upstash Redis · @vercel/kv</b><span>One JSON document per resource</span></div>
+      <div><b>Plaid</b><span>Bank linking and transactions</span></div>
+      <div><b>WebAuthn · SimpleWebAuthn</b><span>Passkeys for Face ID sign-in</span></div>
+      <div><b>Web Push · VAPID</b><span>Notifications without a native app</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dec" id="decisions">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:0">
+      <h2>Case study: the decisions that keep the numbers right.</h2>
+      <p class="lede">Seal began as Budgetgum in July 2026. The hard part was never the screens. It was making sure a number about money is never quietly wrong.</p>
+    </div>
+    <div class="stats num">
+      <div><b>~7,750</b><span>lines of JavaScript</span></div>
+      <div><b>1,390</b><span>lines of pure money logic</span></div>
+      <div><b>11</b><span>API routes</span></div>
+      <div><b>50</b><span>commits, Jul–Dec 2026</span></div>
+    </div>
+    <div class="ds">
+      <div><h3>Work it out, don't store it</h3><p>Whether a bill is paid, what's been spent, and who still owes you are all worked out on every render from two inputs: the envelopes and the bank's transactions. Nothing to reset monthly, nothing to drift.</p></div>
+      <div><h3>Every money move can be undone exactly</h3><p><code>applyPayments</code> and <code>unapplyPayments</code> mirror each other, and splits apply with a sign of +1 or −1. Moving, deleting or reassigning a transaction leaves balances where they started.</p></div>
+      <div><h3>Payments go to the nearest due date</h3><p>Date windows misfiled on-time and late payments and made the next month look prepaid. Nearest due date fails gently, and a manual pin always wins.</p></div>
+      <div><h3>The bank token never touches the browser</h3><p>An early version kept the Plaid token in localStorage. It now goes straight from the token exchange into Redis and is only read on the server.</p></div>
+      <div><h3>The server enforces auto-lock too</h3><p>The session token records when it was last used and the idle window. A token idle past the window is rejected even if the page never locked. Opening the app doesn't count as activity.</p></div>
+      <div><h3>Notifications run the app's own engine</h3><p>The scheduled check imports the same <code>engine.js</code> as the UI, and replays unsynced payments first, so a bill paid this morning doesn't get a "due tomorrow" ping.</p></div>
+      <div><h3>Instant offline, server wins</h3><p>The app draws from a local cache, then takes the server's copy. Saves are debounced and flushed when the tab closes. Last write wins, deliberately: one person, occasionally two tabs.</p></div>
+      <div><h3>Built inside free-tier limits</h3><p>Vercel's Hobby plan allows 12 functions, so new actions join existing routes. web-push is pinned to 3.6.7 because 4.x is ESM-only and crashes the CommonJS functions.</p></div>
+    </div>
+    <div class="limits">
+      <h3>Known limits, written down on purpose</h3>
+      <ul>
+        <li>Single user by design. Supporting a second person would mean re-keying storage and the auth model.</li>
+        <li>Bank holidays aren't in the lock countdown yet, so a holiday can move a real lock one day later than shown.</li>
+        <li>Past spending months are judged against today's budget, not the one you had then.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band close">
+  <div class="wrap">
+    <span style="display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#000"><svg width="60" height="60" aria-hidden="true"><use href="#seal"/></svg></span>
+    <h2>Read the engine. It's the interesting part.</h2>
+    <p>The source is on GitHub, including the commented money logic in engine.js.</p>
+    <div class="ctas" style="margin:0">
+      <a class="btn pri" href="https://github.com/johnwithah/budgetgum">View the repository</a>
+      <a class="btn out" href="https://github.com/johnwithah/budgetgum/blob/main/budgetgum/src/engine.js">Open engine.js</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Seal · designed and built by John Dawkins</span>
+    <span><a href="https://github.com/johnwithah">github.com/johnwithah</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const checking = 4212.40;
+  const sealed = [["Rent",1450],["Credit card",612.23],["Japan trip",450],["Groceries",320],["Car insurance",96]];
+  const safe = checking - sealed.reduce((s,x)=>s+x[1],0);
+  const fmt = n => "$" + n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const pct = n => (n/checking*100).toFixed(2) + "%";
+  const bar = document.getElementById("bar");
+  bar.innerHTML = sealed.map(([n,v]) => `<div class="s" style="width:${pct(v)}">${v/checking>.12?n:""}</div>`).join("")
+    + `<div class="safe" style="width:${pct(safe)}">Safe</div>`;
+  document.getElementById("legend").innerHTML = sealed.map(([n,v]) => `<div><b>${fmt(v)}</b>${n}</div>`).join("")
+    + `<div><b style="color:var(--lime)">${fmt(safe)}</b>Safe to spend</div>`;
+
+  const days = [["Mon",14,"lk","Locks"],["Tue",15,"","−4"],["Wed",16,"","−3"],["Thu",17,"","−2"],["Fri",18,"","−1"],["Sat",19,"we",""],["Sun",20,"we",""],["Mon",21,"due","Due"]];
+  document.getElementById("days").innerHTML = days.map(([d,n,c,t]) => `<div class="day ${c}">${d}<b>${n}</b><em>${t||"&nbsp;"}</em></div>`).join("");
+
+  const cols = [["Dec",3180],["Jan",2650],["Feb",2120],["Mar",1590],["Apr",1060],["May",530],["Jun",0]];
+  const max = 3180;
+  document.getElementById("cols").insertAdjacentHTML("beforeend", cols.map(([m,v],i) => `<div class="${i>=3?"hot":""}"><span class="num" style="color:${i>=3?"#ff8fa3":"#8e8e93"}">${v?"$"+(v/1000).toFixed(1)+"k":"$0"}</span><i style="height:${Math.max(2,v/max*120)}px"></i>${m}</div>`).join(""));
+}
+</script>
+</body>
+</html>
